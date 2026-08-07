@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState } from "react";
+import { useIsMobile } from "../../hooks/use-mobile";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Html, OrbitControls, Stars } from "@react-three/drei";
 import * as THREE from "three";
@@ -156,11 +157,13 @@ function World({ onSelect, onHover }) {
 }
 
 export default function GlobeScene({ onSelect, onHover }) {
+  const isMobile = useIsMobile();
   return (
     <Canvas
       camera={{ position: [0, 1.1, 8.6], fov: 42 }}
       dpr={[1, 2]}
       gl={{ antialias: true, alpha: true }}
+      style={{ touchAction: "pan-y" }}
     >
       <ambientLight intensity={0.6} />
       <directionalLight position={[4, 5, 5]} intensity={1.5} color="#f6dcae" />
@@ -170,6 +173,8 @@ export default function GlobeScene({ onSelect, onHover }) {
       <OrbitControls
         enablePan={false}
         enableZoom={false}
+        enableRotate={!isMobile}
+        touches={{ ONE: null, TWO: null }}
         minPolarAngle={Math.PI / 3}
         maxPolarAngle={Math.PI / 1.7}
         rotateSpeed={0.4}

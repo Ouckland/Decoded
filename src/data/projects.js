@@ -6,6 +6,18 @@ import {
   School,
 } from "lucide-react";
 
+import rentbetaHome from "../assets/rentbeta-home.jpg";
+import rentbetaLogin from "../assets/rentbeta-login.jpg";
+
+import efaHome from "../assets/efa-home.jpg";
+import efaSign from "../assets/efa-sign.jpg";
+
+import jobsphereHome from "../assets/jobsphere-home.jpg";
+import jobsphereDash from "../assets/jobsphere-dash.jpg";
+
+import ayozeHome from "../assets/ayoze-home.jpg";
+import ayozeCart from "../assets/ayoze-cart.jpg";
+
 const projects = [
   {
     id: "rentbeta",
@@ -16,7 +28,10 @@ const projects = [
 
     icon: Building2,
 
-    image: "",
+    images: [
+      rentbetaHome,
+      rentbetaLogin,
+    ],
     url: "https://rentbeta.click",
     github: "",
 
@@ -58,7 +73,10 @@ const projects = [
 
     icon: GraduationCap,
 
-    image: "",
+    images: [
+      efaHome,
+      efaSign,
+    ],
     url: "https://everest-freedom-academy.onrender.com",
     github: "",
 
@@ -101,7 +119,10 @@ const projects = [
 
     icon: BriefcaseBusiness,
 
-    image: "",
+    images: [
+      jobsphereHome,
+      jobsphereDash,
+    ],
     url: "https://jobsphere-3kdi.onrender.com",
     github: "https://github.com/JobSphere",
 
@@ -144,7 +165,10 @@ const projects = [
 
     icon: ShoppingBag,
 
-    image: "",
+    images: [
+      ayozeHome,
+      ayozeCart,
+    ],
     url: "https://ayoze-store.onrender.com",
     github: "",
 
