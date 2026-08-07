@@ -20,3 +20,5 @@ export default function SiteNav() {
     </header>
   );
 }
+
+/* This is a JSX comment */
