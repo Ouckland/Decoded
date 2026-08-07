@@ -1,14 +1,11 @@
 {
   "buildCommand": "npm run build",
-  "functions": {
-    "api/index.js": {
-      "includeFiles": "dist/server/**"
-    }
-  },
+  "outputDirectory": "dist",
+  "framework": null,
   "rewrites": [
     {
-      "source": "/(.*)",
-      "destination": "/api"
+      "source": "/assets/(.*)",
+      "destination": "/client/assets/$1"
     }
   ]
 }
