@@ -4,7 +4,11 @@ import {
   BriefcaseBusiness,
   ShoppingBag,
   School,
+  MessagesSquare,
 } from "lucide-react";
+
+import betweenOne from "../assets/between-1.jpeg";
+import betweenTwo from "../assets/between-2.jpeg";
 
 import rentbetaHome from "../assets/rentbeta-home.jpg";
 import rentbetaLogin from "../assets/rentbeta-login.jpg";
@@ -19,6 +23,56 @@ import ayozeHome from "../assets/ayoze-home.jpg";
 import ayozeCart from "../assets/ayoze-cart.jpg";
 
 const projects = [
+  {
+    id: "between",
+    title: "Between",
+    tagline: "A shared workspace for independent developers and their clients.",
+    year: "2026",
+    role: "Full-stack Developer",
+
+    icon: MessagesSquare,
+
+    images: [betweenOne, betweenTwo],
+    url: "https://between-vsn7.onrender.com",
+    github: "https://github.com/Ouckland/Between",
+
+    description:
+      "Between helps client-service teams keep project conversations connected to the work they create. Organize projects, turn requests into actionable work, share deliverables for review, and keep decisions and progress in one place.",
+
+    problem:
+      "Client work often gets scattered across chat threads, documents, file-sharing tools, and task boards. Important requests and decisions are easy to lose, and both sides can be unsure what is happening or who needs to act next.",
+
+    solution:
+      "Between provides a project-focused workflow: Conversation → Request → Work → Review → Approval → Delivery. It complements the tools developers already use; it is not intended to replace their code editor, source control, or deployment platform.",
+
+    features: [
+      "Workspaces and teams — organize projects and people with owner, admin, member, client, and collaborator access.",
+      "Project collaboration — keep project conversations, files, updates, and notifications attached to the work.",
+      "Requests and tasks — capture client requests and track the work that follows.",
+      "Deliverables and reviews — share preview links and versions, request client feedback, record approvals, or continue work after changes are requested.",
+      "Project history — view activity and important decisions without searching through unrelated conversations.",
+      "Invitations and access controls — invite project clients and workspace members, and manage project- and organization-level access.",
+    ],
+
+    technologies: [
+      "Python",
+      "Django",
+      "Django templates",
+      "HTML",
+      "CSS",
+      "Vanilla JavaScript",
+      "PostgreSQL",
+      "SQLite",
+      "Brevo",
+      "S3-compatible object storage",
+      "Cloudflare R2",
+      "WhiteNoise",
+      "Render",
+    ],
+
+    coords: { lat: -55, lon: -110 },
+  },
+
   {
     id: "rentbeta",
     title: "RentBeta",

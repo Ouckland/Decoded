@@ -46,7 +46,7 @@ function Projects() {
     <section className="projects" id="projects">
       <div className="section-heading">
         <p className="eyebrow">Selected work</p>
-        <h2>Five products, five real problems.</h2>
+        <h2>Six products, six real problems.</h2>
       </div>
 
       <div className="projects-list">
