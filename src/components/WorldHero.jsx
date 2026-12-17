@@ -26,7 +26,7 @@ export default function WorldHero() {
       <div className="grain pointer-events-none absolute inset-0 opacity-30" />
 
       <motion.div
-        className="absolute right-[-5%] top-6 z-0 h-[24svh] w-[86%] md:inset-y-0 md:right-0 md:h-full md:w-[64%]"
+        className="absolute right-[-5%] top-6 z-0 h-[26svh] w-[94%] md:inset-y-0 md:right-0 md:h-full md:w-[64%]"
         initial={false}
         animate={{ opacity: leaving ? 0 : 1, scale: leaving ? 1.08 : 1 }}
         transition={{ duration: reduceMotion ? 0 : 1.1, ease: [0.16, 1, 0.3, 1] }}
@@ -38,7 +38,7 @@ export default function WorldHero() {
         </ClientOnly>
       </motion.div>
 
-      <div className="relative z-10 flex min-h-[100svh] items-end px-[6vw] pb-14 pt-28 md:items-center md:pb-0">
+      <div className="relative z-10 flex min-h-[110svh] items-end px-[6vw] pb-8 pt-28 max-[359px]:min-h-[120svh] max-[359px]:pt-[38svh] sm:pb-14 md:min-h-[100svh] md:items-center md:pb-0">
         <motion.div
           className="max-w-2xl md:w-[48%]"
           initial={false}
