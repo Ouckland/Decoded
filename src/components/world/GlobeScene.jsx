@@ -2,6 +2,7 @@ import { useMemo, useRef, useState } from "react";
 import { useIsMobile } from "../../hooks/use-mobile";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Html, OrbitControls, Stars } from "@react-three/drei";
+import { useReducedMotion } from "motion/react";
 import * as THREE from "three";
 import projects from "../../data/projects";
 
@@ -36,12 +37,7 @@ function Planet() {
       </mesh>
       <mesh scale={1.06}>
         <sphereGeometry args={[RADIUS, 48, 48]} />
-        <meshBasicMaterial
-          color="#e8b566"
-          transparent
-          opacity={0.05}
-          side={THREE.BackSide}
-        />
+        <meshBasicMaterial color="#e8b566" transparent opacity={0.05} side={THREE.BackSide} />
       </mesh>
     </group>
   );
@@ -53,10 +49,7 @@ function Ring({ radius, tilt, opacity }) {
     return curve.getPoints(160).map((p) => new THREE.Vector3(p.x, 0, p.y));
   }, [radius]);
 
-  const geometry = useMemo(
-    () => new THREE.BufferGeometry().setFromPoints(points),
-    [points],
-  );
+  const geometry = useMemo(() => new THREE.BufferGeometry().setFromPoints(points), [points]);
 
   return (
     <lineLoop geometry={geometry} rotation={tilt}>
@@ -129,14 +122,15 @@ function Node({ project, onSelect, onHover }) {
   );
 }
 
-function World({ onSelect, onHover }) {
+function World({ onSelect, onHover, reduceMotion }) {
   const group = useRef();
   const { size } = useThree();
   const aspect = size.width / size.height;
   const scale = Math.min(1, Math.max(0.45, aspect * 0.72));
+  const featuredProjects = projects.filter((project) => project.featured);
 
   useFrame((_, delta) => {
-    if (group.current) group.current.rotation.y += delta * 0.055;
+    if (!reduceMotion && group.current) group.current.rotation.y += delta * 0.055;
   });
 
   return (
@@ -144,13 +138,8 @@ function World({ onSelect, onHover }) {
       <Planet />
       <Ring radius={RADIUS * 1.45} tilt={[0.2, 0, 0.35]} opacity={0.16} />
       <Ring radius={RADIUS * 1.8} tilt={[-0.32, 0, -0.2]} opacity={0.1} />
-      {projects.map((project) => (
-        <Node
-          key={project.id}
-          project={project}
-          onSelect={onSelect}
-          onHover={onHover}
-        />
+      {featuredProjects.map((project) => (
+        <Node key={project.id} project={project} onSelect={onSelect} onHover={onHover} />
       ))}
     </group>
   );
@@ -158,6 +147,7 @@ function World({ onSelect, onHover }) {
 
 export default function GlobeScene({ onSelect, onHover }) {
   const isMobile = useIsMobile();
+  const reduceMotion = useReducedMotion();
   return (
     <Canvas
       camera={{ position: [0, 1.1, 8.6], fov: 42 }}
@@ -169,7 +159,7 @@ export default function GlobeScene({ onSelect, onHover }) {
       <directionalLight position={[4, 5, 5]} intensity={1.5} color="#f6dcae" />
       <pointLight position={[-6, -2, -4]} intensity={18} color="#4fb0c6" />
       <Stars radius={60} depth={40} count={1400} factor={3} fade speed={0.4} />
-      <World onSelect={onSelect} onHover={onHover} />
+      <World onSelect={onSelect} onHover={onHover} reduceMotion={reduceMotion} />
       <OrbitControls
         enablePan={false}
         enableZoom={false}

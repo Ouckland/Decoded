@@ -4,7 +4,6 @@ function About() {
   return (
     <section id="about" className="px-[6vw] py-28">
       <div className="grid gap-12 md:grid-cols-[1fr_2fr]">
-
         <div>
           <img
             src={profile}
@@ -17,21 +16,21 @@ function About() {
           <p className="label">About</p>
 
           <h2 className="display mt-6 text-[clamp(2rem,5vw,4rem)]">
-            I build digital products.
+            Backend thinking, product perspective.
           </h2>
 
           <p className="mt-8 text-base leading-relaxed text-muted-foreground">
-            I'm a backend-focused full-stack developer who enjoys turning
-            ideas into products that solve real problems.
+            I’m a backend-focused software developer who enjoys making complicated workflows easier
+            to understand and use. I care about the logic, data, and decisions that make a product
+            dependable.
           </p>
 
           <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-            From student accommodation platforms to learning systems and
-            commerce tools, I focus on building reliable systems behind
-            experiences people use every day.
+            My projects range from statement-processing tools to collaboration and document
+            workspaces. I work across the stack when a product needs it, while keeping the
+            underlying systems clear and maintainable.
           </p>
         </div>
-
       </div>
     </section>
   );
