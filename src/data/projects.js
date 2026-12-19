@@ -6,9 +6,12 @@ import {
   MessagesSquare,
   School,
   ShoppingBag,
+  Sparkles,
   Wallet,
 } from "lucide-react";
 
+import glintLanding from "../assets/glint-img-1.png";
+import glintStudio from "../assets/glint-img-2.png";
 import betweenHome from "../assets/between-1.jpeg";
 import betweenWorkspace from "../assets/between-2.jpeg";
 import folioCanvas from "../assets/folio-1.jpeg";
@@ -25,6 +28,60 @@ import ayozeHome from "../assets/ayoze-home.jpg";
 import ayozeCart from "../assets/ayoze-cart.jpg";
 
 const projects = [
+  {
+    id: "glint",
+    featured: true,
+    title: "Glint",
+    category: "Product",
+    stage: "Live product",
+    role: "Full-stack developer",
+    contribution:
+      "Designed and developed a connected developer product across its project management, embeddable support widget, and public community experiences.",
+    year: "",
+    tagline: "Give your work its moment.",
+    description:
+      "A developer ecosystem for showcasing projects, collecting support, and discovering what other developers are building.",
+    problem:
+      "Independent developers can struggle to make useful projects visible, encourage support, and reach audiences beyond their immediate networks. Their project presence is often fragmented across GitHub, portfolios, social platforms, and product pages.",
+    solution:
+      "Glint brings project showcasing, visitor support, and developer discovery closer together through an embeddable widget, a private project workspace, and a public developer community. It complements existing development platforms rather than replacing them.",
+    architecture:
+      "Glint is a Django monolith with interconnected applications sharing a PostgreSQL database. Accounts, projects, widgets, and community responsibilities are separated, while private Studio project data remains distinct from explicit Community publication records.",
+    workflow: [
+      "Studio project",
+      "Configure widget",
+      "Publish to Community",
+      "Discover and support",
+    ],
+    features: [
+      "Embeddable project-support widgets with generated integration snippets",
+      "Private Studio workspace for managing projects, widget configuration, and engagement analytics",
+      "Opt-in Community publication with draft and private preview workflows",
+      "Public developer profiles and project discovery with search, categories, sorting, and weekly trending",
+      "Project support and saves, with notifications for owners",
+      "Project reporting and moderation workflows",
+    ],
+    engineeringNotes: [
+      "Widget support directs visitors to the project's GitHub repository; it does not automatically star repositories.",
+      "Studio projects remain private until their owners explicitly publish them to Community.",
+      "Trending projects are based on support activity from the past week.",
+    ],
+    technologies: [
+      "Python",
+      "Django",
+      "PostgreSQL",
+      "Django templates",
+      "HTML",
+      "CSS",
+      "Vanilla JavaScript",
+    ],
+    images: [glintLanding, glintStudio],
+    visualSteps: null,
+    icon: Sparkles,
+    url: "https://useglint.onrender.com",
+    github: "https://github.com/Ouckland/glint",
+    coords: { lat: 46, lon: -140 },
+  },
   {
     id: "between",
     featured: true,
@@ -343,5 +400,22 @@ const projects = [
     coords: { lat: -12, lon: 150 },
   },
 ];
+
+const projectOrder = [
+  "between",
+  "rentbeta",
+  "glint",
+  "everest-freedom-academy",
+  "folio",
+  "naira-wrapped",
+];
+
+projects.sort((a, b) => {
+  const aOrder = projectOrder.indexOf(a.id);
+  const bOrder = projectOrder.indexOf(b.id);
+  return (
+    (aOrder === -1 ? projectOrder.length : aOrder) - (bOrder === -1 ? projectOrder.length : bOrder)
+  );
+});
 
 export default projects;
